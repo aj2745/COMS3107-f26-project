@@ -1,3 +1,6 @@
+import restaurant.common.*;
+import restaurant.data.*;
+import restaurant.processor.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.Arrays;

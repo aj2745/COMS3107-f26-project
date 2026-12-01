@@ -1,3 +1,13 @@
+package restaurant.processor;
+
+import restaurant.common.Inspection;
+import restaurant.common.Rating;
+import restaurant.common.RestaurantSummary;
+import restaurant.common.ZipCode;
+import restaurant.data.InspectionReader;
+import restaurant.data.RatingReader;
+import restaurant.data.ZipCodeReader;
+
 import java.util.*;
 
 
@@ -32,6 +42,15 @@ public class RestaurantProcessor {
         return Optional.empty();
     }
 
+    public Optional<RestaurantSummary> getRestaurantInfo(String dba) {
+        requireNonBlank(dba, "Restaurant name");
+        for (Rating r : ratings) {
+            if (sameText(r.restaurant, dba)) {
+                return Optional.of(buildSummary(r));
+            }
+        }
+        return Optional.empty();
+    }
 
     public List<RestaurantSummary> getRestaurantsInNeighborhood(String neighborhood) {
         requireNonBlank(neighborhood, "Neighborhood");
@@ -51,12 +70,7 @@ public class RestaurantProcessor {
             }
         }
 
-        results.sort(new Comparator<RestaurantSummary>() {
-            @Override
-            public int compare(RestaurantSummary a, RestaurantSummary b) {
-                return a.restaurant.compareToIgnoreCase(b.restaurant);
-            }
-        });
+        results.sort((a, b) -> a.restaurant.compareToIgnoreCase(b.restaurant));
         return results;
     }
 
@@ -84,7 +98,7 @@ public class RestaurantProcessor {
     }
 
     static boolean sameText(String a, String b) {
-        return a != null && b != null && a.equals(b);
+        return a != null && b != null && a.trim().equalsIgnoreCase(b.trim());
     }
 
     private static void requireNonBlank(String value, String label) {

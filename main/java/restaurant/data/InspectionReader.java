@@ -1,3 +1,7 @@
+package restaurant.data;
+
+import restaurant.common.Inspection;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -53,7 +57,11 @@ public class InspectionReader {
                 }
             }
 
-
+            if (restaurantIndex == -1 || boroughIndex == -1 || streetIndex == -1 || zipIndex == -1 ||
+                    violationIndex == -1 || flagIndex == -1 || scoreIndex == -1 ||
+                    gradeIndex == -1 || gradeDateIndex == -1) {
+                throw new IllegalStateException("CSV header is missing required columns.");
+            }
 
             while (scanner.hasNextLine()) {
                 String line = scanner.nextLine();
@@ -81,7 +89,7 @@ public class InspectionReader {
             }
 
         } catch (FileNotFoundException e){
-            throw new IllegalArgumentException("File not found: " + filename);
+            throw new IllegalStateException("File not found: " + filename);
         }
 
         return inspections;
